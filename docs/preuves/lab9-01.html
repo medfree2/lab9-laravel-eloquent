@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Lab 9 — preuve 1</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2f8;color:#17243b;font:18px Arial}main{max-width:1100px;margin:28px auto;background:white;border-radius:18px;overflow:hidden;box-shadow:0 12px 38px #18325216}header{background:#142b49;color:white;padding:24px 34px}header span{color:#9fd8ff;font-size:16px}h1{font-size:28px;margin:12px 0}section{padding:24px 34px}.request{padding:14px 18px;background:#eef3fa;font:17px monospace;word-break:break-all;border-left:5px solid #3479c2}.status{display:inline-block;padding:9px 16px;background:#e1f3e9;color:#116540;border-radius:8px;margin:18px 0 4px;font-weight:bold}pre{font:15px/1.4 monospace;padding:18px;background:#0e1e33;color:#e0efff;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:16px 34px;color:#58687c;font-size:14px;border-top:1px solid #e6ecf4}p{font-size:15px;color:#596b83}</style><main><header><span>MOHAMMED NOUREDDINE · LAB 9 · 1/8</span><h1>Liste paginée et tri multi-colonnes</h1></header><section><div class="request">GET /api/products?per_page=2&amp;sort=price,stock&amp;direction=desc</div><div class="status">HTTP 200 · statut vérifié</div><p>Réponse HTTP réelle enregistrée le 29/11/2026 · MariaDB 11.8 / InnoDB</p><pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Ordinateur Lenovo&quot;,
+      &quot;description&quot;: &quot;Produit de démonstration&quot;,
+      &quot;price&quot;: &quot;8500.00&quot;,
+      &quot;stock&quot;: 10,
+      &quot;category_id&quot;: 1,
+      &quot;category&quot;: {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;Électronique&quot;,
+        &quot;description&quot;: null
+      },
+      &quot;created_at&quot;: &quot;2026-11-29T15:30:20+00:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-29T15:30:20+00:00&quot;
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;name&quot;: &quot;Livre Laravel&quot;,
+      &quot;description&quot;: &quot;Produit de démonstration&quot;,
+      &quot;price&quot;: &quot;199.00&quot;,
+      &quot;stock&quot;: 30,
+      &quot;category_id&quot;: 2,
+      &quot;category&quot;: {
+… (suite dans docs/http-results.json)</pre></section><footer>Rapport de vérification de l’API Laravel · capture du rapport, pas de Postman · secrets masqués</footer></main></html>

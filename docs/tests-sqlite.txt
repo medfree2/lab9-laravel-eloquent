@@ -1,0 +1,21 @@
+
+   PASS  Tests\Feature\OrderApiTest
+  ✓ order relations total and stock                                      0.23s  
+  ✓ transaction rolls back all lines and stock                           0.02s  
+  ✓ duplicate products and missing relations rejected                    0.01s  
+  ✓ order history blocks product deletion                                0.02s  
+  ✓ client crud and unique email                                         0.02s  
+  ✓ eager loading query count is bounded                                 0.02s  
+
+   PASS  Tests\Feature\ProductApiTest
+  ✓ crud and partial update                                              0.02s  
+  ✓ invalid product is rejected                                          0.01s  
+  ✓ invalid category is rejected                                         0.01s  
+  ✓ pagination filters and multicolumn sort                              0.01s  
+  ✓ sort injection is ignored and bounds validated                       0.01s  
+  ✓ category relationship and crud                                       0.01s  
+  ✓ errors are json even without accept header                           0.01s  
+
+  Tests:    13 passed (66 assertions)
+  Duration: 0.44s
+

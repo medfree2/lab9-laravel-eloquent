@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Lab 9 — preuve 6</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2f8;color:#17243b;font:18px Arial}main{max-width:1100px;margin:28px auto;background:white;border-radius:18px;overflow:hidden;box-shadow:0 12px 38px #18325216}header{background:#142b49;color:white;padding:24px 34px}header span{color:#9fd8ff;font-size:16px}h1{font-size:28px;margin:12px 0}section{padding:24px 34px}.request{padding:14px 18px;background:#eef3fa;font:17px monospace;word-break:break-all;border-left:5px solid #3479c2}.status{display:inline-block;padding:9px 16px;background:#e1f3e9;color:#116540;border-radius:8px;margin:18px 0 4px;font-weight:bold}pre{font:15px/1.4 monospace;padding:18px;background:#0e1e33;color:#e0efff;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:16px 34px;color:#58687c;font-size:14px;border-top:1px solid #e6ecf4}p{font-size:15px;color:#596b83}</style><main><header><span>MOHAMMED NOUREDDINE · LAB 9 · 6/8</span><h1>Consultation de la commande</h1></header><section><div class="request">GET /api/orders/1</div><div class="status">HTTP 200 · statut vérifié</div><p>Réponse HTTP réelle enregistrée le 29/11/2026 · MariaDB 11.8 / InnoDB</p><pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: 1,
+    &quot;client_id&quot;: 2,
+    &quot;status&quot;: &quot;pending&quot;,
+    &quot;total_amount&quot;: &quot;279.98&quot;,
+    &quot;client&quot;: {
+      &quot;id&quot;: 2,
+      &quot;first_name&quot;: &quot;Alice&quot;,
+      &quot;last_name&quot;: &quot;Martin&quot;,
+      &quot;email&quot;: &quot;alice1795966485804433828@example.test&quot;,
+      &quot;phone&quot;: null,
+      &quot;address&quot;: null
+    },
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;product_id&quot;: 4,
+        &quot;quantity&quot;: 2,
+        &quot;unit_price&quot;: &quot;139.99&quot;,
+        &quot;product&quot;: {
+          &quot;id&quot;: 4,
+          &quot;name&quot;: &quot;Casque test&quot;,
+          &quot;description&quot;: null,
+          &quot;price&quot;: &quot;139.99&quot;,
+… (suite dans docs/http-results.json)</pre></section><footer>Rapport de vérification de l’API Laravel · capture du rapport, pas de Postman · secrets masqués</footer></main></html>

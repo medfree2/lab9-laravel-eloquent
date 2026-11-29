@@ -1,0 +1,376 @@
+{
+  "lab": 9,
+  "date": "2026-11-29",
+  "database": "MariaDB 11.8 / InnoDB",
+  "records": [
+    {
+      "title": "Liste paginée et tri multi-colonnes",
+      "method": "GET",
+      "url": "/api/products?per_page=2&sort=price,stock&direction=desc",
+      "request": null,
+      "status": 200,
+      "response": {
+        "data": [
+          {
+            "id": 1,
+            "name": "Ordinateur Lenovo",
+            "description": "Produit de démonstration",
+            "price": "8500.00",
+            "stock": 10,
+            "category_id": 1,
+            "category": {
+              "id": 1,
+              "name": "Électronique",
+              "description": null
+            },
+            "created_at": "2026-11-29T15:30:20+00:00",
+            "updated_at": "2026-11-29T15:30:20+00:00"
+          },
+          {
+            "id": 3,
+            "name": "Livre Laravel",
+            "description": "Produit de démonstration",
+            "price": "199.00",
+            "stock": 30,
+            "category_id": 2,
+            "category": {
+              "id": 2,
+              "name": "Livres",
+              "description": null
+            },
+            "created_at": "2026-11-29T15:30:20+00:00",
+            "updated_at": "2026-11-29T15:30:20+00:00"
+          }
+        ],
+        "links": {
+          "first": "http://127.0.0.1:8109/api/products?per_page=2&sort=price%2Cstock&direction=desc&page=1",
+          "last": "http://127.0.0.1:8109/api/products?per_page=2&sort=price%2Cstock&direction=desc&page=2",
+          "prev": null,
+          "next": "http://127.0.0.1:8109/api/products?per_page=2&sort=price%2Cstock&direction=desc&page=2"
+        },
+        "meta": {
+          "current_page": 1,
+          "from": 1,
+          "last_page": 2,
+          "links": [
+            {
+              "url": null,
+              "label": "&laquo; Previous",
+              "page": null,
+              "active": false
+            },
+            {
+              "url": "http://127.0.0.1:8109/api/products?per_page=2&sort=price%2Cstock&direction=desc&page=1",
+              "label": "1",
+              "page": 1,
+              "active": true
+            },
+            {
+              "url": "http://127.0.0.1:8109/api/products?per_page=2&sort=price%2Cstock&direction=desc&page=2",
+              "label": "2",
+              "page": 2,
+              "active": false
+            },
+            {
+              "url": "http://127.0.0.1:8109/api/products?per_page=2&sort=price%2Cstock&direction=desc&page=2",
+              "label": "Next &raquo;",
+              "page": 2,
+              "active": false
+            }
+          ],
+          "path": "http://127.0.0.1:8109/api/products",
+          "per_page": 2,
+          "to": 2,
+          "total": 3
+        }
+      }
+    },
+    {
+      "title": "Création de catégorie",
+      "method": "POST",
+      "url": "/api/categories",
+      "request": {
+        "name": "Audio 1795966485804433828"
+      },
+      "status": 201,
+      "response": {
+        "data": {
+          "id": 4,
+          "name": "Audio 1795966485804433828",
+          "description": null
+        }
+      }
+    },
+    {
+      "title": "Création de produit validée",
+      "method": "POST",
+      "url": "/api/products",
+      "request": {
+        "name": "Casque test",
+        "price": 129.99,
+        "stock": 25,
+        "category_id": 4
+      },
+      "status": 201,
+      "response": {
+        "data": {
+          "id": 4,
+          "name": "Casque test",
+          "description": null,
+          "price": "129.99",
+          "stock": 25,
+          "category_id": 4,
+          "category": {
+            "id": 4,
+            "name": "Audio 1795966485804433828",
+            "description": null
+          },
+          "created_at": "2026-11-29T15:34:46+00:00",
+          "updated_at": "2026-11-29T15:34:46+00:00"
+        }
+      }
+    },
+    {
+      "title": "Lecture du produit et de sa catégorie",
+      "method": "GET",
+      "url": "/api/products/4",
+      "request": null,
+      "status": 200,
+      "response": {
+        "data": {
+          "id": 4,
+          "name": "Casque test",
+          "description": null,
+          "price": "129.99",
+          "stock": 25,
+          "category_id": 4,
+          "category": {
+            "id": 4,
+            "name": "Audio 1795966485804433828",
+            "description": null
+          },
+          "created_at": "2026-11-29T15:34:46+00:00",
+          "updated_at": "2026-11-29T15:34:46+00:00"
+        }
+      }
+    },
+    {
+      "title": "Mise à jour partielle du prix",
+      "method": "PATCH",
+      "url": "/api/products/4",
+      "request": {
+        "price": 139.99
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "id": 4,
+          "name": "Casque test",
+          "description": null,
+          "price": "139.99",
+          "stock": 25,
+          "category_id": 4,
+          "category": {
+            "id": 4,
+            "name": "Audio 1795966485804433828",
+            "description": null
+          },
+          "created_at": "2026-11-29T15:34:46+00:00",
+          "updated_at": "2026-11-29T15:34:46+00:00"
+        }
+      }
+    },
+    {
+      "title": "Validation des valeurs négatives",
+      "method": "POST",
+      "url": "/api/products",
+      "request": {
+        "name": "",
+        "price": -1,
+        "stock": -1
+      },
+      "status": 422,
+      "response": {
+        "message": "The name field is required. (and 2 more errors)",
+        "errors": {
+          "name": [
+            "The name field is required."
+          ],
+          "price": [
+            "The price field must be at least 0."
+          ],
+          "stock": [
+            "The stock field must be at least 0."
+          ]
+        }
+      }
+    },
+    {
+      "title": "Ressource inexistante",
+      "method": "GET",
+      "url": "/api/products/999999",
+      "request": null,
+      "status": 404,
+      "response": {
+        "message": "No query results for model [App\\Models\\Product] 999999"
+      }
+    },
+    {
+      "title": "Création du client",
+      "method": "POST",
+      "url": "/api/clients",
+      "request": {
+        "first_name": "Alice",
+        "last_name": "Martin",
+        "email": "alice1795966485804433828@example.test"
+      },
+      "status": 201,
+      "response": {
+        "data": {
+          "id": 2,
+          "first_name": "Alice",
+          "last_name": "Martin",
+          "email": "alice1795966485804433828@example.test",
+          "phone": null,
+          "address": null
+        }
+      }
+    },
+    {
+      "title": "Commande transactionnelle et relations chargées",
+      "method": "POST",
+      "url": "/api/orders",
+      "request": {
+        "client_id": 2,
+        "items": [
+          {
+            "product_id": 4,
+            "quantity": 2
+          }
+        ]
+      },
+      "status": 201,
+      "response": {
+        "data": {
+          "id": 1,
+          "client_id": 2,
+          "status": "pending",
+          "total_amount": "279.98",
+          "client": {
+            "id": 2,
+            "first_name": "Alice",
+            "last_name": "Martin",
+            "email": "alice1795966485804433828@example.test",
+            "phone": null,
+            "address": null
+          },
+          "items": [
+            {
+              "id": 1,
+              "product_id": 4,
+              "quantity": 2,
+              "unit_price": "139.99",
+              "product": {
+                "id": 4,
+                "name": "Casque test",
+                "description": null,
+                "price": "139.99",
+                "stock": 23,
+                "category_id": 4,
+                "category": {
+                  "id": 4,
+                  "name": "Audio 1795966485804433828",
+                  "description": null
+                },
+                "created_at": "2026-11-29T15:34:46+00:00",
+                "updated_at": "2026-11-29T15:34:46+00:00"
+              }
+            }
+          ],
+          "created_at": "2026-11-29T15:34:46+00:00"
+        },
+        "message": "Order created successfully"
+      }
+    },
+    {
+      "title": "Consultation de la commande",
+      "method": "GET",
+      "url": "/api/orders/1",
+      "request": null,
+      "status": 200,
+      "response": {
+        "data": {
+          "id": 1,
+          "client_id": 2,
+          "status": "pending",
+          "total_amount": "279.98",
+          "client": {
+            "id": 2,
+            "first_name": "Alice",
+            "last_name": "Martin",
+            "email": "alice1795966485804433828@example.test",
+            "phone": null,
+            "address": null
+          },
+          "items": [
+            {
+              "id": 1,
+              "product_id": 4,
+              "quantity": 2,
+              "unit_price": "139.99",
+              "product": {
+                "id": 4,
+                "name": "Casque test",
+                "description": null,
+                "price": "139.99",
+                "stock": 23,
+                "category_id": 4,
+                "category": {
+                  "id": 4,
+                  "name": "Audio 1795966485804433828",
+                  "description": null
+                },
+                "created_at": "2026-11-29T15:34:46+00:00",
+                "updated_at": "2026-11-29T15:34:46+00:00"
+              }
+            }
+          ],
+          "created_at": "2026-11-29T15:34:46+00:00"
+        }
+      }
+    },
+    {
+      "title": "Protection de l’historique des commandes",
+      "method": "DELETE",
+      "url": "/api/products/4",
+      "request": null,
+      "status": 409,
+      "response": {
+        "message": "Cette ressource est utilisée par une commande."
+      }
+    },
+    {
+      "title": "Commande refusée pour stock insuffisant",
+      "method": "POST",
+      "url": "/api/orders",
+      "request": {
+        "client_id": 2,
+        "items": [
+          {
+            "product_id": 4,
+            "quantity": 9999
+          }
+        ]
+      },
+      "status": 422,
+      "response": {
+        "message": "Stock insuffisant pour le produit 4.",
+        "errors": {
+          "items": [
+            "Stock insuffisant pour le produit 4."
+          ]
+        }
+      }
+    }
+  ]
+}
