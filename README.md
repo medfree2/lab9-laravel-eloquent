@@ -155,3 +155,28 @@ Importer `postman/collection.json` dans Postman et conserver `base_url=http://12
 - [Documentation Laravel](https://laravel.com/docs/12.x)
 - [Relations Eloquent](https://laravel.com/docs/12.x/eloquent-relationships)
 - [Laravel Sanctum](https://laravel.com/docs/12.x/sanctum)
+
+## Captures de vérification
+
+Captures réelles des livrables publiés sur GitHub : pipeline réussi, journaux MariaDB et SQLite, routes et audit des dépendances. Elles ne proviennent pas de Postman ni du poste Windows.
+
+### 1. Pipeline GitHub Actions réussi
+
+![Pipeline GitHub Actions réussi](docs/captures/lab9-01.jpg)
+
+### 2. Tests sur MariaDB
+
+![Tests sur MariaDB](docs/captures/lab9-02.jpg)
+
+### 3. Tests sur SQLite
+
+![Tests sur SQLite](docs/captures/lab9-03.jpg)
+
+### 4. Routes de l’API
+
+![Routes de l’API](docs/captures/lab9-04.jpg)
+
+### 5. Audit Composer
+
+![Audit Composer](docs/captures/lab9-05.jpg)
+
