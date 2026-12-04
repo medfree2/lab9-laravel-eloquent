@@ -1,0 +1,80 @@
+name: Captures apres execution Laravel
+on:
+  push:
+    branches: [main]
+    paths: ['preuves/**', '.github/workflows/captures.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: {LAB_NUMBER: '9'}
+    services:
+      # Base de démonstration jetable, accessible seulement sur l'interface locale.
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: mot_de_passe_de_test_jetable
+          MARIADB_DATABASE: lab_captures
+          MARIADB_USER: lab_demo
+          MARIADB_PASSWORD: mot_de_passe_de_test_jetable
+        ports: ['127.0.0.1:3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, pdo_mysql, dom, xml, fileinfo
+          coverage: none
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Installer et tester le projet
+        run: |
+          composer install --no-interaction --prefer-dist
+          cp .env.example .env
+          php artisan key:generate
+          mkdir -p results
+          php artisan test --log-junit results/phpunit.xml
+      - name: Preparer Laravel et MariaDB
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: '3306'
+          DB_DATABASE: lab_captures
+          DB_USERNAME: lab_demo
+          DB_PASSWORD: mot_de_passe_de_test_jetable
+          APP_ENV: local
+          APP_DEBUG: 'false'
+          CACHE_STORE: array
+          SESSION_DRIVER: array
+          QUEUE_CONNECTION: sync
+        run: |
+          php artisan migrate --seed --force
+          echo "CAPTURE_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          if [ "$LAB_NUMBER" = 10 ]; then
+            export CAPTURE_PASSWORD=$(tail -n 1 "$GITHUB_ENV" | cut -d= -f2-)
+            php preuves/comptes.php
+          fi
+          php artisan serve --host=127.0.0.1 --port=8000 > results/serveur.log 2>&1 &
+          for attempt in $(seq 1 40); do
+            if curl -fsS -H 'Accept: application/json' http://127.0.0.1:8000/api/products > /dev/null; then break; fi
+            sleep 1
+          done
+      - name: Installer le navigateur et Swagger UI de verification
+        run: |
+          npm install --prefix "$RUNNER_TEMP/navigateur" --no-save --ignore-scripts playwright@1.65.2 swagger-ui-dist@5.36.0
+          "$RUNNER_TEMP/navigateur/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/navigateur/node_modules" >> "$GITHUB_ENV"
+      # Les essais interrogent l'API réelle et contrôlent chaque code HTTP attendu.
+      - name: Executer les requetes et capturer leurs reponses
+        run: node preuves/capture.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-laravel
+          path: results/
