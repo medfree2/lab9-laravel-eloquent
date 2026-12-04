@@ -1,0 +1,31 @@
+{
+  "execution": "https://github.com/medfree2/lab9-laravel-eloquent/actions/runs/47235193321",
+  "commit": "ee7f5c3b6399a3b4881904a38c87118230885bd6",
+  "environnement": "PHP 8.4, Laravel, MariaDB 11.8 et Chromium sur un runner Linux GitHub Actions",
+  "captures": [
+    {
+      "fichier": "lab9-01.jpg",
+      "sha256": "f88bcd7f6cd836818d1caa8c02ea385e33b04a8a1293641152a647de4d14325d"
+    },
+    {
+      "fichier": "lab9-02.jpg",
+      "sha256": "40f939e1a93812347654734d7e36cb33f4d1330fcbd5db7143698dfe5b3a9b6a"
+    },
+    {
+      "fichier": "lab9-03.jpg",
+      "sha256": "798925645a8344d3d530f5dbdc1e624cc13bad681aae2dd2edde02520c4597cc"
+    },
+    {
+      "fichier": "lab9-04.jpg",
+      "sha256": "507bb88406b91fdc3a54f089d1cc8da3209a28fe2d4fc9c51e89bb09d8f08a22"
+    },
+    {
+      "fichier": "lab9-05.jpg",
+      "sha256": "6864f12847c2763f429213c341ab5bdb9f2c65e4efb7393e524ba7529ff3ec4a"
+    },
+    {
+      "fichier": "lab9-06.jpg",
+      "sha256": "a896e5b63e68f0fcd162faa2895a93249e7b2530c17911b3e79729ec249c0d15"
+    }
+  ]
+}

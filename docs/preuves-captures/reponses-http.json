@@ -1,0 +1,251 @@
+[
+  {
+    "file": "lab9-01.jpg",
+    "title": "Produit et catégorie Eloquent",
+    "method": "GET",
+    "endpoint": "/api/products/1",
+    "status": 200,
+    "captured_at": "2026-12-04T00:19:57.676Z",
+    "commit": "ee7f5c3b6399a3b4881904a38c87118230885bd6",
+    "environment": "Laravel et MariaDB sur GitHub Actions, navigateur Chromium",
+    "response": {
+      "data": {
+        "id": 1,
+        "name": "Ordinateur Lenovo",
+        "description": "Produit de démonstration",
+        "price": "8500.00",
+        "stock": 10,
+        "category_id": 1,
+        "category": {
+          "id": 1,
+          "name": "Électronique",
+          "description": null
+        },
+        "created_at": "2026-12-04T00:19:22+00:00",
+        "updated_at": "2026-12-04T00:19:22+00:00"
+      }
+    }
+  },
+  {
+    "file": "lab9-02.jpg",
+    "title": "Commande transactionnelle",
+    "method": "POST",
+    "endpoint": "/api/orders",
+    "status": 201,
+    "captured_at": "2026-12-04T00:19:58.824Z",
+    "commit": "ee7f5c3b6399a3b4881904a38c87118230885bd6",
+    "environment": "Laravel et MariaDB sur GitHub Actions, navigateur Chromium",
+    "response": {
+      "data": {
+        "id": 1,
+        "client_id": 1,
+        "status": "pending",
+        "total_amount": "17000.00",
+        "client": {
+          "id": 1,
+          "first_name": "Alice",
+          "last_name": "Martin",
+          "email": "client@example.test",
+          "phone": null,
+          "address": null
+        },
+        "items": [
+          {
+            "id": 1,
+            "product_id": 1,
+            "quantity": 2,
+            "unit_price": "8500.00",
+            "product": {
+              "id": 1,
+              "name": "Ordinateur Lenovo",
+              "description": "Produit de démonstration",
+              "price": "8500.00",
+              "stock": 8,
+              "category_id": 1,
+              "category": {
+                "id": 1,
+                "name": "Électronique",
+                "description": null
+              },
+              "created_at": "2026-12-04T00:19:22+00:00",
+              "updated_at": "2026-12-04T00:19:58+00:00"
+            }
+          }
+        ],
+        "created_at": "2026-12-04T00:19:58+00:00"
+      },
+      "message": "Order created successfully"
+    }
+  },
+  {
+    "file": "lab9-03.jpg",
+    "title": "Commande, client et lignes chargées",
+    "method": "GET",
+    "endpoint": "/api/orders/1",
+    "status": 200,
+    "captured_at": "2026-12-04T00:19:59.893Z",
+    "commit": "ee7f5c3b6399a3b4881904a38c87118230885bd6",
+    "environment": "Laravel et MariaDB sur GitHub Actions, navigateur Chromium",
+    "response": {
+      "data": {
+        "id": 1,
+        "client_id": 1,
+        "status": "pending",
+        "total_amount": "17000.00",
+        "client": {
+          "id": 1,
+          "first_name": "Alice",
+          "last_name": "Martin",
+          "email": "client@example.test",
+          "phone": null,
+          "address": null
+        },
+        "items": [
+          {
+            "id": 1,
+            "product_id": 1,
+            "quantity": 2,
+            "unit_price": "8500.00",
+            "product": {
+              "id": 1,
+              "name": "Ordinateur Lenovo",
+              "description": "Produit de démonstration",
+              "price": "8500.00",
+              "stock": 8,
+              "category_id": 1,
+              "category": {
+                "id": 1,
+                "name": "Électronique",
+                "description": null
+              },
+              "created_at": "2026-12-04T00:19:22+00:00",
+              "updated_at": "2026-12-04T00:19:58+00:00"
+            }
+          }
+        ],
+        "created_at": "2026-12-04T00:19:58+00:00"
+      }
+    }
+  },
+  {
+    "file": "lab9-04.jpg",
+    "title": "Stock insuffisant : commande refusée",
+    "method": "POST",
+    "endpoint": "/api/orders",
+    "status": 422,
+    "captured_at": "2026-12-04T00:20:01.015Z",
+    "commit": "ee7f5c3b6399a3b4881904a38c87118230885bd6",
+    "environment": "Laravel et MariaDB sur GitHub Actions, navigateur Chromium",
+    "response": {
+      "message": "Stock insuffisant pour le produit 1.",
+      "errors": {
+        "items": [
+          "Stock insuffisant pour le produit 1."
+        ]
+      }
+    }
+  },
+  {
+    "file": "lab9-05.jpg",
+    "title": "Recherche et pagination",
+    "method": "GET",
+    "endpoint": "/api/products",
+    "status": 200,
+    "captured_at": "2026-12-04T00:20:02.101Z",
+    "commit": "ee7f5c3b6399a3b4881904a38c87118230885bd6",
+    "environment": "Laravel et MariaDB sur GitHub Actions, navigateur Chromium",
+    "response": {
+      "data": [
+        {
+          "id": 2,
+          "name": "Casque audio",
+          "description": "Produit de démonstration",
+          "price": "129.99",
+          "stock": 25,
+          "category_id": 1,
+          "category": {
+            "id": 1,
+            "name": "Électronique",
+            "description": null
+          },
+          "created_at": "2026-12-04T00:19:22+00:00",
+          "updated_at": "2026-12-04T00:19:22+00:00"
+        }
+      ],
+      "links": {
+        "first": "http://127.0.0.1:8000/api/products?q=Casque&per_page=1&page=1",
+        "last": "http://127.0.0.1:8000/api/products?q=Casque&per_page=1&page=1",
+        "prev": null,
+        "next": null
+      },
+      "meta": {
+        "current_page": 1,
+        "from": 1,
+        "last_page": 1,
+        "links": [
+          {
+            "url": null,
+            "label": "&laquo; Previous",
+            "page": null,
+            "active": false
+          },
+          {
+            "url": "http://127.0.0.1:8000/api/products?q=Casque&per_page=1&page=1",
+            "label": "1",
+            "page": 1,
+            "active": true
+          },
+          {
+            "url": null,
+            "label": "Next &raquo;",
+            "page": null,
+            "active": false
+          }
+        ],
+        "path": "http://127.0.0.1:8000/api/products",
+        "per_page": 1,
+        "to": 1,
+        "total": 1
+      }
+    }
+  },
+  {
+    "file": "lab9-06.jpg",
+    "title": "Relation catégorie vers produits",
+    "method": "GET",
+    "endpoint": "/api/categories/1",
+    "status": 200,
+    "captured_at": "2026-12-04T00:20:03.144Z",
+    "commit": "ee7f5c3b6399a3b4881904a38c87118230885bd6",
+    "environment": "Laravel et MariaDB sur GitHub Actions, navigateur Chromium",
+    "response": {
+      "data": {
+        "id": 1,
+        "name": "Électronique",
+        "description": null,
+        "products": [
+          {
+            "id": 1,
+            "name": "Ordinateur Lenovo",
+            "description": "Produit de démonstration",
+            "price": "8500.00",
+            "stock": 8,
+            "category_id": 1,
+            "created_at": "2026-12-04T00:19:22+00:00",
+            "updated_at": "2026-12-04T00:19:58+00:00"
+          },
+          {
+            "id": 2,
+            "name": "Casque audio",
+            "description": "Produit de démonstration",
+            "price": "129.99",
+            "stock": 25,
+            "category_id": 1,
+            "created_at": "2026-12-04T00:19:22+00:00",
+            "updated_at": "2026-12-04T00:19:22+00:00"
+          }
+        ]
+      }
+    }
+  }
+]

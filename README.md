@@ -1,8 +1,5 @@
 # Lab 9 — Relations Eloquent et commandes transactionnelles
 
-**Auteur : Mohammed Noureddine**  
-Master Professionnel d’Université – Intelligence Artificielle, Ingénierie des Données et Développement Web/Mobile (IAIDDWM).
-
 ## Objectif et correspondance avec les consignes
 
 Projet complet et exécutable correspondant au Lab 9 de MLIAEdu. PHP 8.4, Laravel 12 et MySQL 8 / MariaDB sont utilisés. Les exemples Laravel 10 du support ont été adaptés à Laravel 12 : la configuration se trouve dans `bootstrap/app.php`, les autorisations dans `AppServiceProvider`. Les fonctionnalités pédagogiques sont conservées. `composer.lock` fixe les versions installées ; les contrôles de sécurité de Composer restent activés.
@@ -156,27 +153,36 @@ Importer `postman/collection.json` dans Postman et conserver `base_url=http://12
 - [Relations Eloquent](https://laravel.com/docs/12.x/eloquent-relationships)
 - [Laravel Sanctum](https://laravel.com/docs/12.x/sanctum)
 
-## Captures de vérification
+## Captures après exécution
 
-Captures réelles des livrables publiés sur GitHub : pipeline réussi, journaux MariaDB et SQLite, routes et audit des dépendances. Elles ne proviennent pas de Postman ni du poste Windows.
+Six captures natives de Swagger UI après démarrage réel de Laravel et MariaDB. Chaque code HTTP est contrôlé avant la prise de vue. Le navigateur de vérification tourne sous Linux dans GitHub Actions ; ces images ne sont pas des captures de pages GitHub ni du poste Windows.
 
-### 1. Pipeline GitHub Actions réussi
+[Exécution validée](https://github.com/medfree2/lab9-laravel-eloquent/actions/runs/47235193321) · commit `ee7f5c3b6399a3b4881904a38c87118230885bd6` · [réponses HTTP et provenance](docs/preuves-captures/reponses-http.json) · [rapport PHPUnit](docs/preuves-captures/phpunit.xml).
 
-![Pipeline GitHub Actions réussi](docs/captures/lab9-01.jpg)
+Swagger UI sert ici d’interface de test. Ses fichiers et le scénario OpenAPI sont préparés uniquement pendant l’exécution dans `public/lab-captures/` par `preuves/capture.cjs`. Les réponses affichées proviennent des routes Laravel du projet. Cette interface ne fait pas partie de l’installation métier habituelle. Le workflow commenté est dans `.github/workflows/captures.yml`.
 
-### 2. Tests sur MariaDB
+### Produit et catégorie Eloquent — HTTP 200
 
-![Tests sur MariaDB](docs/captures/lab9-02.jpg)
+![Produit et catégorie Eloquent](docs/captures/lab9-01.jpg)
 
-### 3. Tests sur SQLite
+### Commande transactionnelle — HTTP 201
 
-![Tests sur SQLite](docs/captures/lab9-03.jpg)
+![Commande transactionnelle](docs/captures/lab9-02.jpg)
 
-### 4. Routes de l’API
+### Commande, client et lignes chargées — HTTP 200
 
-![Routes de l’API](docs/captures/lab9-04.jpg)
+![Commande, client et lignes chargées](docs/captures/lab9-03.jpg)
 
-### 5. Audit Composer
+### Stock insuffisant : commande refusée — HTTP 422
 
-![Audit Composer](docs/captures/lab9-05.jpg)
+![Stock insuffisant : commande refusée](docs/captures/lab9-04.jpg)
 
+### Recherche et pagination — HTTP 200
+
+![Recherche et pagination](docs/captures/lab9-05.jpg)
+
+### Relation catégorie vers produits — HTTP 200
+
+![Relation catégorie vers produits](docs/captures/lab9-06.jpg)
+
+Le rapport PHPUnit de cette exécution contient **13 tests réussis**, sans erreur ni échec. Les [empreintes des images](docs/preuves-captures/execution.json) identifient les fichiers publiés.
