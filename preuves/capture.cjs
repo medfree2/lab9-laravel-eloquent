@@ -20,7 +20,7 @@ const cases=lab===8?[
  ['get','/api/products/1',200,'Produit et catégorie Eloquent'],
  ['post','/api/orders',201,'Commande transactionnelle',{client_id:1,items:[{product_id:1,quantity:2}]}],
  ['get',()=>'/api/orders/'+orderId,200,'Commande, client et lignes chargées'],
- ['post','/api/orders',422,'Stock insuffisant : commande refusée',{client_id:1,items:[{product_id:1,quantity:999999}]}],
+ ['post','/api/orders',422,'Stock insuffisant : commande refusée',{client_id:1,items:[{product_id:1,quantity:9999}]}],
  ['get','/api/products',200,'Recherche et pagination',null,null,[{name:'q',value:'Casque'},{name:'per_page',value:'1'}]],
  ['get','/api/categories/1',200,'Relation catégorie vers produits']
 ]:[
@@ -60,7 +60,7 @@ const cases=lab===8?[
   const raw=await response.text();let data;try{data=JSON.parse(raw);}catch{assert.equal(expected,204);assert.equal(raw,'');}
   if(expected===201&&endpoint==='/api/products'){productId=data.data.id;assert.ok(productId);}
   if(expected===201&&endpoint==='/api/orders'){orderId=data.data.id;assert.equal(data.data.items.length,1);assert.equal(data.data.items[0].quantity,2);}
-  if(lab===9&&i===3){const orders=await api.get('/api/orders');assert.equal((await orders.json()).meta.total,1,'La transaction refusée ne doit pas conserver de commande');}
+  if(lab===9&&i===3){assert.ok(data.errors.items.some(message=>message.includes('Stock insuffisant')));const orders=await api.get('/api/orders');assert.equal((await orders.json()).meta.total,1,'La transaction refusée ne doit pas conserver de commande');}
   if(lab===10&&i===3)assert.ok(data.roles.some(r=>r.name==='ADMIN'));
   await block.locator('.live-responses-table').waitFor();const displayed=await block.innerText();for(const token of tokens)assert.ok(!displayed.includes(token));assert.ok(!displayed.includes(process.env.CAPTURE_PASSWORD||'SECRET_NON_RENSEIGNE'));
   const file='lab'+lab+'-'+String(i+1).padStart(2,'0')+'.jpg';await block.screenshot({path:path.join(output,file),type:'jpeg',quality:80});
