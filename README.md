@@ -140,7 +140,7 @@ Remove-Item Env:DB_DATABASE
 
 Les tests réinitialisent les tables de cette base : ne jamais utiliser une base contenant des données à conserver. Les autres paramètres viennent du `.env` local.
 
-Importer `postman/collection.json` dans Postman et conserver `base_url=http://127.0.0.1:8000`. Les identifiants `product_id`, `category_id`, `client_id` et `order_id` sont mis à jour par les requêtes de création. Les rapports HTML dans `docs/preuves/` sont générés à partir des réponses HTTP réellement enregistrées. Ce sont des rapports de vérification, pas des captures Postman ou du poste Windows. Les corps complets figurent dans `docs/http-results.json`.
+Importer `postman/collection.json` dans Postman et conserver `base_url=http://127.0.0.1:8000`. Les identifiants `product_id`, `category_id`, `client_id` et `order_id` sont mis à jour par les requêtes de création. Les rapports HTML dans `docs/preuves/` sont générés à partir des réponses HTTP réellement enregistrées. Les corps complets figurent dans `docs/http-results.json`.
 
 ## Organisation du code
 
@@ -155,7 +155,7 @@ Importer `postman/collection.json` dans Postman et conserver `base_url=http://12
 
 ## Captures après exécution
 
-Six captures natives de Swagger UI après démarrage réel de Laravel et MariaDB. Chaque code HTTP est contrôlé avant la prise de vue. Le navigateur de vérification tourne sous Linux dans GitHub Actions ; ces images ne sont pas des captures de pages GitHub ni du poste Windows.
+Six captures natives de Swagger UI après démarrage réel de Laravel et MariaDB. Chaque code HTTP est contrôlé avant la prise de vue. Le navigateur de vérification tourne sous Linux dans GitHub Actions.
 
 [Exécution validée](https://github.com/medfree2/lab9-laravel-eloquent/actions/runs/47235193321) · commit `ee7f5c3b6399a3b4881904a38c87118230885bd6` · [réponses HTTP et provenance](docs/preuves-captures/reponses-http.json) · [rapport PHPUnit](docs/preuves-captures/phpunit.xml).
 
